@@ -53,7 +53,9 @@ test('the loading screen shows while the song comes, then gives way to the ride'
   // The code is in and the song is on its way: the line has moved but not filled.
   await expect.poll(async () => Number(await bar.getAttribute('aria-valuenow'))).toBeGreaterThan(0);
   expect(Number(await bar.getAttribute('aria-valuenow'))).toBeLessThan(100);
-  expect(asked).toBe(true);
+  // The line moves as the code and the ride come in, which on a slow machine can be before the
+  // song is asked for.
+  await expect.poll(() => asked).toBe(true);
   const game = page.locator('main.game');
   await expect(game).not.toHaveAttribute('data-phase', 'ready');
   letGo();
