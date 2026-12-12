@@ -1,0 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Process notes stay local
+/dev/
+
+# Tests and env
+test-results/
+playwright-report/
+coverage/
+.env*
+!.env.example
+
+# Rendered synthetic songs (npm run songs)
+/testset/
+
+# The fixture song is rendered by npm run fixture; songs and courses are built by npm run courses
+/public/tracks/*.wav
+/public/tracks/*.json
+
+# Measuring songs with six instruments' ribbons (npm run courses -- --six); never shipped
+/public/tracks/*-six.m4a
+
+# The sample pack's songs are built, not committed
+/public/tracks/pack-*.m4a

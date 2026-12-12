@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "surf-web",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=$HOME/.local/node/bin:$PATH && npx vite --port 5179 --strictPort"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "surf-phone",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=$HOME/.local/node/bin:$PATH && npx vite --host --port 5179 --strictPort"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "surf-build",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=$HOME/.local/node/bin:$PATH && npm run build && npx vite preview --port 4186 --strictPort"
+      ],
+      "port": 4186
+    },
+    {
+      "name": "surf-phone-build",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=$HOME/.local/node/bin:$PATH && npm run build && npx vite preview --host --port 4186 --strictPort"
+      ],
+      "port": 4186
+    }
+  ]
+}

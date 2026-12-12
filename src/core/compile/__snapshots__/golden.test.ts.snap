@@ -1,0 +1,115 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`makes the same rides of synth-01-sunrise as before > synth-01-sunrise at intensity 0 1`] = `
+{
+  "hash": "6ce11597",
+  "lifts": "kicker 10.1 s, drum 21.49 s, launch 29.3 s g 5.617, drum 39.486 s, drum 49.087 s, drum 58.688 s, launch 67.7 s g 5.827, drum 79.087 s",
+  "metres": 1621,
+  "notes": "drums 350, bass 208, keys 78, vocals 127",
+  "popBeats": 0.8882,
+  "seconds": 98,
+  "sections": "intro 0, verse 1, chorus 3, verse 2, chorus 3, outro 1",
+  "world": {
+    "10 s": "drums -12.58±5.3 up 1.8 | bass 0±5.77 up 0.6 | keys 10.27±2.5 up 1.8",
+    "25 s": "drums -12.17±5.59 up 1.8 | bass 0±4.63 up 0.6 | keys 8.56±2.18 up 1.8",
+    "49 s": "drums -12.13±5.63 up 1.8 | bass 0±4.5 up 0.6 | keys 8.36±2.14 up 1.8 | vocals 15.05±2.82 up 3",
+    "74 s": "drums -12.13±5.63 up 1.8 | bass 0±4.5 up 0.6 | keys 8.36±2.14 up 1.8 | vocals 15.05±2.82 up 3",
+    "93 s": "keys 6.18±2.83 up 1.47 | vocals 14.26±3.61 up 2.67",
+  },
+}
+`;
+
+exports[`makes the same rides of synth-01-sunrise as before > synth-01-sunrise at intensity 1 1`] = `
+{
+  "hash": "5a29e627",
+  "lifts": "kicker 10.1 s, drum 21.49 s, launch 29.3 s g 5.633, drum 39.486 s, drum 49.087 s, drum 58.688 s, launch 67.7 s g 5.864, drum 79.087 s, jump 91.7 s",
+  "metres": 1969,
+  "notes": "drums 350, bass 208, keys 78, vocals 127",
+  "popBeats": 0.8882,
+  "seconds": 98,
+  "sections": "intro 0, verse 1, chorus 3, verse 2, chorus 3, outro 1",
+  "world": {
+    "10 s": "drums -12.58±5.3 up 1.8 | bass 0±5.77 up 0.6 | keys 10.27±2.5 up 1.8",
+    "25 s": "drums -12.18±5.59 up 1.8 | bass 0±4.64 up 0.6 | keys 8.56±2.18 up 1.8",
+    "49 s": "drums -12.13±5.63 up 1.8 | bass 0±4.5 up 0.6 | keys 8.36±2.14 up 1.8 | vocals 15.05±2.82 up 3",
+    "74 s": "drums -12.13±5.63 up 1.8 | bass 0±4.5 up 0.6 | keys 8.36±2.14 up 1.8 | vocals 15.05±2.82 up 3",
+    "93 s": "keys 6.19±2.82 up 1.47 | vocals 14.25±3.62 up 2.67",
+  },
+}
+`;
+
+exports[`makes the same rides of synth-01-sunrise as before > synth-01-sunrise at intensity 2 1`] = `
+{
+  "hash": "1350ef20",
+  "lifts": "kicker 10.1 s, drum 21.49 s, launch 29.3 s g 5.663, drum 39.486 s, drum 49.087 s, drum 58.688 s, launch 67.7 s g 5.91, drum 79.087 s, jump 89.3 s",
+  "metres": 2318,
+  "notes": "drums 350, bass 208, keys 78, vocals 127",
+  "popBeats": 0.8882,
+  "seconds": 98,
+  "sections": "intro 0, verse 1, chorus 3, verse 2, chorus 3, outro 1",
+  "world": {
+    "10 s": "drums -12.58±5.3 up 1.8 | bass 0±5.77 up 0.6 | keys 10.27±2.5 up 1.8",
+    "25 s": "drums -12.17±5.6 up 1.8 | bass 0±4.62 up 0.6 | keys 8.54±2.18 up 1.8",
+    "49 s": "drums -12.13±5.63 up 1.8 | bass 0±4.5 up 0.6 | keys 8.36±2.14 up 1.8 | vocals 15.05±2.82 up 3",
+    "74 s": "drums -12.13±5.63 up 1.8 | bass 0±4.5 up 0.6 | keys 8.36±2.14 up 1.8 | vocals 15.05±2.82 up 3",
+    "93 s": "keys 6.16±2.83 up 1.47 | vocals 14.25±3.62 up 2.67",
+  },
+}
+`;
+
+exports[`makes the same rides of synth-02-rush as before > synth-02-rush at intensity 0 1`] = `
+{
+  "hash": "f488922",
+  "lifts": "kicker 7.357 s, drum 14.629 s, kicker 21.071 s, kicker 27.929 s, drum 35.201 s, launch 48.5 s g 5.497, drum 55.774 s",
+  "metres": 1141,
+  "notes": "drums 346, bass 232, keys 88, vocals 90",
+  "popBeats": 1.1054,
+  "seconds": 70.6,
+  "sections": "intro 0, verse 1, build 2, drop 3, break 1, drop 3, outro 1",
+  "world": {
+    "18 s": "drums -12.33±5.54 up 1.8 | bass 0±5.2 up 0.6",
+    "35 s": "drums -11.97±5.9 up 1.8 | bass 0±4.35 up 0.6 | keys 8.69±2.42 up 1.8 | vocals 15.46±2.42 up 3",
+    "53 s": "drums -11.97±5.9 up 1.8 | bass 0±4.35 up 0.6 | keys 8.69±2.42 up 1.8 | vocals 15.46±2.42 up 3",
+    "67 s": "bass 0±5.42 up 0.6 | keys 10.22±2.89 up 1.8",
+    "7 s": "drums -12.61±5.27 up 1.8 | bass 0±5.84 up 0.6",
+  },
+}
+`;
+
+exports[`makes the same rides of synth-02-rush as before > synth-02-rush at intensity 1 1`] = `
+{
+  "hash": "bed98b1",
+  "lifts": "kicker 7.357 s, drum 14.629 s, kicker 21.071 s, kicker 27.929 s, drum 35.201 s, launch 48.5 s g 5.478, drum 55.774 s",
+  "metres": 1387,
+  "notes": "drums 346, bass 232, keys 88, vocals 90",
+  "popBeats": 1.1054,
+  "seconds": 70.6,
+  "sections": "intro 0, verse 1, build 2, drop 3, break 1, drop 3, outro 1",
+  "world": {
+    "18 s": "drums -12.33±5.54 up 1.8 | bass 0±5.2 up 0.6",
+    "35 s": "drums -11.97±5.9 up 1.8 | bass 0±4.35 up 0.6 | keys 8.69±2.42 up 1.8 | vocals 15.46±2.42 up 3",
+    "53 s": "drums -11.97±5.9 up 1.8 | bass 0±4.35 up 0.6 | keys 8.69±2.42 up 1.8 | vocals 15.46±2.42 up 3",
+    "67 s": "bass 0±5.59 up 0.6 | keys 10.51±3 up 1.8",
+    "7 s": "drums -12.61±5.27 up 1.8 | bass 0±5.84 up 0.6",
+  },
+}
+`;
+
+exports[`makes the same rides of synth-02-rush as before > synth-02-rush at intensity 2 1`] = `
+{
+  "hash": "6bb05b4b",
+  "lifts": "kicker 7.357 s, drum 14.629 s, kicker 21.071 s, kicker 27.929 s, drum 35.201 s, launch 48.5 s g 5.483, drum 55.774 s, jump 65.64285714285714 s",
+  "metres": 1632,
+  "notes": "drums 346, bass 232, keys 88, vocals 90",
+  "popBeats": 1.1054,
+  "seconds": 70.6,
+  "sections": "intro 0, verse 1, build 2, drop 3, break 1, drop 3, outro 1",
+  "world": {
+    "18 s": "drums -12.33±5.54 up 1.8 | bass 0±5.2 up 0.6",
+    "35 s": "drums -11.97±5.9 up 1.8 | bass 0±4.35 up 0.6 | keys 8.69±2.42 up 1.8 | vocals 15.46±2.42 up 3",
+    "53 s": "drums -11.97±5.9 up 1.8 | bass 0±4.35 up 0.6 | keys 8.69±2.42 up 1.8 | vocals 15.46±2.42 up 3",
+    "67 s": "bass 0±5.37 up 0.6 | keys 10.2±2.9 up 1.8",
+    "7 s": "drums -12.61±5.27 up 1.8 | bass 0±5.84 up 0.6",
+  },
+}
+`;

@@ -1,0 +1,11 @@
+node_modules
+dist
+package-lock.json
+test-results
+playwright-report
+.claude
+AGENTS.md
+testset
+src/core/__fixtures__
+ios
+android
