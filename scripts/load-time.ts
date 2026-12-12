@@ -62,6 +62,12 @@ async function visit(): Promise<Visit> {
   await cdp.send('Network.enable');
   if (network) await cdp.send('Network.emulateNetworkConditions', { offline: false, ...network });
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'commit' });
+  // Every visit opens on the song list: the first song in it is the one ridden.
+  await page
+    .getByRole('list', { name: 'Songs' })
+    .getByRole('button')
+    .first()
+    .tap({ timeout: 120_000 });
   const start = page.locator('main[data-phase=ready] button:enabled').first();
   await start.waitFor({ timeout: 120_000 });
   const ready = await page.evaluate('performance.now()');

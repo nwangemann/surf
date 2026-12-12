@@ -22,7 +22,7 @@ export interface Settings {
   readonly latencyMs: number;
   /** The song last picked. (A stored `intensity` from before ADR 30 is ignored.) */
   readonly lastSong: string | null;
-  /** Whether the first ride, which shows the thumb what to do, has been had. */
+  /** Whether the player's first ride, which shows the thumb what to do, has been had. */
   readonly taught: boolean;
   /**
    * How the air turns the rider (ADR 20): `free`, a flick and drags set a rate of turn and the

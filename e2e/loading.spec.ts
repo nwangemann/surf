@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-// Sound is muted at the device.
+// Sound is muted at the device. The offline worker is blocked: a request it serves never reaches
+// `page.route`, and the song is picked from the list after the worker has had time to take over.
 test.use({
   launchOptions: { args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] },
+  serviceWorkers: 'block',
 });
 
 /** A gate a route waits at until `letGo` is called. */
@@ -30,9 +32,7 @@ test('the loading screen is drawn before any script runs', async ({ page }) => {
   await expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeVisible();
   expect(asked).toBe(true);
   letGo();
-  await expect(page.locator('main.game')).toHaveAttribute('data-phase', 'ready', {
-    timeout: 20_000,
-  });
+  await expect(page.getByRole('list', { name: 'Songs' })).toBeVisible({ timeout: 20_000 });
 });
 
 test('the loading screen shows while the song comes, then gives way to the ride', async ({
@@ -47,6 +47,10 @@ test('the loading screen shows while the song comes, then gives way to the ride'
     await route.continue();
   });
   await page.goto('/');
+  await page
+    .getByRole('list', { name: 'Songs' })
+    .getByRole('button', { name: /Sunrise/ })
+    .click();
   const loading = page.locator('.game-loading');
   const bar = loading.getByRole('progressbar', { name: 'Loading' });
   await expect(bar).toBeVisible();

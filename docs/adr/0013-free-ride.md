@@ -191,3 +191,7 @@ Added 2026-12-11. A thumb held still for 0.6 s or more that then moves (a carve)
 ## Amendment: helmets
 
 Added 2026-12-12. The rider wears a helmet chosen by the theme, with a setting to go bare-headed: [ADR 35](0035-themed-helmets.md).
+
+## Amendment: the song list first
+
+Added 2026-12-12. Every visit opens on the song list, the first one included: a visitor comes to choose a song, and the built-in test ride was a plain first impression with no way to the list but leaving it. The thumb marks of the first ride move to whichever song the player picks first, which opens on its usual start screen with its title. They show until the carve, the pop and the spin have each been done, or the player leaves that ride; either way they do not come back. The wordless start mark is gone, and `?list=1` is no longer needed.

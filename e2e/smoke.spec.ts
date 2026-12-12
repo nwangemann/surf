@@ -223,16 +223,19 @@ test('the sound delay is set by tapping along with a click, then by eye', async 
   await expect(settings.getByRole('spinbutton')).toHaveValue(String(kept));
 });
 
-test('a first visit opens on a ride that shows the thumb what to do, without words', async ({
+test('every visit opens on the song list; the first song picked shows the thumb what to do', async ({
   page,
 }) => {
   test.slow();
   await page.goto('/');
+  await expect(page.getByRole('list', { name: 'Songs' })).toBeVisible();
+  await page
+    .getByRole('list', { name: 'Songs' })
+    .getByRole('button', { name: /Sunrise/ })
+    .click();
   const game = page.locator('main.game');
   await expect(game).toHaveAttribute('data-phase', 'ready', { timeout: 20_000 });
-  // Nothing to read: one mark to start from.
-  await expect(page.locator('.overlay')).toHaveText('');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Tap to start' }).click();
   await expect(game).toHaveAttribute('data-phase', 'playing', { timeout: 20_000 });
 
   // The carve is shown until it is made, then the pop.
@@ -247,11 +250,19 @@ test('a first visit opens on a ride that shows the thumb what to do, without wor
   }).toPass({ timeout: 30_000 });
   await expect(page.locator('.hint')).toHaveCount(0);
 
-  // It was the first ride only: leaving it goes to the song list, and so does the next visit.
+  // It was the first ride only: leaving it goes to the list, and the next visit's rides show no
+  // marks.
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Pick another' }).click();
   await expect(page.getByRole('list', { name: 'Songs' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('list', { name: 'Songs' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Surf a Song' })).toBeVisible();
+  await page
+    .getByRole('list', { name: 'Songs' })
+    .getByRole('button', { name: /Sunrise/ })
+    .click();
+  await page.getByRole('button', { name: 'Tap to start' }).click();
+  await expect(game).toHaveAttribute('data-phase', 'playing', { timeout: 20_000 });
+  await expect(game).not.toHaveAttribute('data-taught');
+  await expect(page.locator('.hint')).toHaveCount(0);
 });

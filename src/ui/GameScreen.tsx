@@ -59,15 +59,15 @@ interface GameScreenProps {
   /** The player's settings. Without them (a ride opened by its address) the device's own hold. */
   readonly settings?: Settings;
   /**
-   * The first ride: it starts from a mark with no words, and moving marks show the thumb what to
-   * do until it has been done. `onTaught` is called once that is so, or the song has ended.
+   * The player's first ride: moving marks show the thumb what to do until it has been done.
+   * `onTaught` is called once that is so, or the song has ended.
    */
-  readonly first?: boolean;
+  readonly teach?: boolean;
   readonly onTaught?: () => void;
 }
 
 /** The game: the canvas the loop draws into, and the little that is shown over it. */
-export function GameScreen({ picked, onLeave, settings, first, onTaught }: GameScreenProps) {
+export function GameScreen({ picked, onLeave, settings, teach, onTaught }: GameScreenProps) {
   const { ref, generation, claim } = useFreshCanvas();
   const [game, setGame] = useState<RideGame | null>(null);
   const [failure, setFailure] = useState('');
@@ -122,7 +122,7 @@ export function GameScreen({ picked, onLeave, settings, first, onTaught }: GameS
           ? await fetchCourse(picked.id, picked.intensity)
           : await fetchCourse(query.get('course'), intensity);
         if (gone) return;
-        if (picked && !first) setTitle(course.title);
+        if (picked) setTitle(course.title);
         const sound = await soundAddress(course.id);
         release = sound.release;
         if (gone) return release();
@@ -154,7 +154,7 @@ export function GameScreen({ picked, onLeave, settings, first, onTaught }: GameS
           trackUrl: sound.url,
           ...(less === undefined ? {} : { lessMotion: less }),
           ...(latencyMs === undefined ? {} : { latencyMs }),
-          teach: first === true,
+          teach: teach === true,
           rotation,
           terrain,
           ...(edgeTaper === undefined ? {} : { edgeTaper }),
@@ -187,7 +187,7 @@ export function GameScreen({ picked, onLeave, settings, first, onTaught }: GameS
     picked,
     less,
     latencyMs,
-    first,
+    teach,
     rotation,
     terrain,
     riderColour,
@@ -200,8 +200,8 @@ export function GameScreen({ picked, onLeave, settings, first, onTaught }: GameS
   const problem = failure || view.problem;
   const done = view.taught || view.phase === 'ended';
   useEffect(() => {
-    if (first && done) onTaught?.();
-  }, [first, done, onTaught]);
+    if (teach && done) onTaught?.();
+  }, [teach, done, onTaught]);
   const leave = onLeave && (
     <button type="button" className="quiet" onClick={onLeave}>
       Pick another
@@ -217,7 +217,7 @@ export function GameScreen({ picked, onLeave, settings, first, onTaught }: GameS
       data-grinding={view.grinding}
       data-hand={settings?.leftHanded ? 'left' : 'right'}
       data-motion={less ? 'less' : undefined}
-      data-taught={first ? view.taught : undefined}
+      data-taught={teach ? view.taught : undefined}
       data-rotation={game ? view.rotation : undefined}
       data-terrain={game ? view.terrain : undefined}
       data-counter={counter ? 'on' : 'off'}
@@ -267,18 +267,7 @@ export function GameScreen({ picked, onLeave, settings, first, onTaught }: GameS
       {view.hint && (
         <div className="hint" data-hint={view.hint} role="img" aria-label={HINTS[view.hint]} />
       )}
-      {game && (view.phase === 'ready' || view.phase === 'loading') && !problem && first && (
-        <div className="overlay overlay-first">
-          <button
-            type="button"
-            className="first-start"
-            aria-label={view.phase === 'loading' ? 'Loading' : 'Start'}
-            disabled={!game || view.phase === 'loading'}
-            onClick={() => void game?.start()}
-          />
-        </div>
-      )}
-      {game && (view.phase === 'ready' || view.phase === 'loading') && !problem && !first && (
+      {game && (view.phase === 'ready' || view.phase === 'loading') && !problem && (
         <div className="overlay">
           <h1>{picked && game ? game.title : 'Surf a Song'}</h1>
           <button

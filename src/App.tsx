@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { loadShare } from './core/loading.ts';
 import { readSettings, type Settings } from './core/settings.ts';
 import { onOpenedRecording } from './native/shell.ts';
@@ -13,31 +13,26 @@ const CreatorCheckPage = lazy(() => import('./worker/CreatorCheck.tsx'));
 /** Address parameters that open a ride directly, past the song list: for tests and exact frames. */
 const DIRECT = ['course', 'intensity', 't', 'freeze', 'bot', 'tune', 'quality', 'scale', 'theme'];
 
-/** The first ride: the ride the app carries inside it, of synthetic song 1. */
-const FIRST: Picked = { id: null, intensity: 1 };
-
 export function App() {
   const [query] = useState(() => new URLSearchParams(window.location.search));
   // What the device kept from the last visit; null until it has been read.
   const [settings, setSettings] = useState<Settings | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
-  // A first visit opens on the first ride, not on the list; `?list=1` goes past it.
-  const [first, setFirst] = useState(false);
+  // Whether the ride picked shows the thumb what to do: fixed when it is picked, so that being
+  // taught part way does not start the ride again.
+  const [teach, setTeach] = useState(false);
 
   // A recording another app handed over (the native shell): the song list takes it in.
   const [opened, setOpened] = useState<{
     readonly file: File | null;
     readonly count: number;
   } | null>(null);
-  const handed = useRef(false);
   useEffect(
     () =>
       onOpenedRecording((file) => {
-        handed.current = true;
         setOpened((before) => ({ file, count: (before?.count ?? 0) + 1 }));
         // Whatever was on screen, the list is where a song is added.
         setPicked(null);
-        setFirst(false);
       }),
     [],
   );
@@ -47,13 +42,11 @@ export function App() {
     void loadSettings().then((kept) => {
       if (gone) return;
       setSettings(kept);
-      // Unless a recording was handed over meanwhile: that goes to the list.
-      setFirst(!handed.current && !kept.taught && !query.has('list'));
     });
     return () => {
       gone = true;
     };
-  }, [query]);
+  }, []);
 
   if (query.has('soundcheck')) {
     return (
@@ -78,25 +71,24 @@ export function App() {
     setSettings(next);
     void saveSettings(next);
   };
-  if (first) {
+  if (picked) {
+    // Every visit opens on the song list. The first song a player picks shows the thumb what to do
+    // (ADR 13), until it has been done or the player leaves that ride.
     return (
       <GameScreen
-        picked={FIRST}
-        first
+        picked={picked}
         settings={settings}
+        teach={teach}
         onTaught={() => {
           // Asked again on every render while it holds: once is enough.
           if (!settings.taught) change({ taught: true });
         }}
         onLeave={() => {
-          change({ taught: true });
-          setFirst(false);
+          if (teach) change({ taught: true });
+          setPicked(null);
         }}
       />
     );
-  }
-  if (picked) {
-    return <GameScreen picked={picked} settings={settings} onLeave={() => setPicked(null)} />;
   }
   return (
     <SongSelect
@@ -106,6 +98,7 @@ export function App() {
       onChange={change}
       onPick={(next, song) => {
         change({ lastSong: song.id });
+        setTeach(!settings.taught);
         setPicked(next);
         // The recording handed over has been dealt with: coming back to the list adds nothing.
         setOpened(null);

@@ -232,33 +232,6 @@ body {
   font-size: 2rem;
 }
 
-/* The first ride starts from a mark, with no words, over a lighter veil. */
-.overlay-first {
-  background: rgb(27 20 100 / 0.35);
-}
-
-.game .first-start {
-  position: relative;
-  width: 6rem;
-  height: 6rem;
-  padding: 0;
-  border-radius: 50%;
-}
-
-.first-start::before {
-  content: '';
-  position: absolute;
-  left: 40%;
-  top: 30%;
-  border-style: solid;
-  border-width: 1.2rem 0 1.2rem 1.9rem;
-  border-color: transparent transparent transparent #1b1464;
-}
-
-.first-start:disabled {
-  opacity: 0.5;
-}
-
 /*
  * The bar for a thumb charging a pop (ADR 13, the charged pop): at the top right under the pause
  * button (the left under it when left-handed), it shows once the touch has outlasted a tap
