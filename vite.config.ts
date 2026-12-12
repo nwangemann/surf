@@ -11,5 +11,8 @@ export default defineConfig({
   },
   test: {
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
+    // Several tests render or analyse the synthetic songs, which takes a few seconds on a CI
+    // runner: past vitest's 5 s default there.
+    testTimeout: 20_000,
   },
 });
