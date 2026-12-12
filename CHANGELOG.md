@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+## 0.1.1 (2026-12-12)
+
 - Every visit opens on the song list, the first one included. The first song a player picks shows the thumb what to do, as the first ride did, until each move has been made.
+
+## 0.1.0 (2026-12-12)
+
 - Western Waltz is as loud as the rest of the sample pack (ADR 23): its gallop's tom is tuned higher and its kick lighter, so the stampedes no longer hold the whole song quieter. The tune, the parts and both launches are unchanged.
 - The built-in songs, as audio and as rides, are licensed CC BY 4.0, credited to surf contributors (ADR 36, `LICENSE-SONGS.md`); the code stays MIT.
 - A song played on the first visit is now kept for offline play even when its ride was still loading as the app made itself ready to work offline; before, that song could not be opened with no network.
