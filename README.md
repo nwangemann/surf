@@ -2,6 +2,8 @@
 
 A one-thumb music ride for phones. The song carries you forward; each instrument that is playing is a ribbon of surface shaped by its own sound, and you carve across them, pop, spin in the air and dive. There is no score and nothing to hit.
 
+**Play it in a phone's browser: https://nwangemann.github.io/surf/** (portrait, sound on).
+
 ## Status
 
 In development. The ride is playable on twelve synthetic songs, ten of them each in a world of colour of its own; rides from real songs are still to come. The design is recorded in [the architecture](docs/architecture.md) and the [decision records](docs/adr/).
