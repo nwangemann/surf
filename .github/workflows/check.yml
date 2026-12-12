@@ -42,6 +42,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # The songs ship as AAC; on Linux ffmpeg encodes them.
       - run: sudo apt-get install -y --no-install-recommends ffmpeg
+      # The songs and their rides are built, not committed: the song list and the rides need them.
+      - run: npm run courses
       - run: npm run test:e2e
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
