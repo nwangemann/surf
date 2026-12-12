@@ -69,7 +69,7 @@ A frame is a pure function of the ride, song time and state, so these give an ex
 - `?bot=1` hands the ride to the autopilot.
 - `?t=<seconds>` starts at that song time; the ride up to there is simulated with no input, so add `?bot=1` to find the rider on a ribbon.
 - `?freeze=1` draws the one frame at `t` and stops, with no sound. `?bot=1&t=30&freeze=1` is the standard screenshot URL.
-- `?terrain=enhanced` rides on the Enhanced terrain (ADR 32): `?course=synth-01-sunrise&terrain=enhanced&bot=1&t=20&freeze=1` is a frame of the rider grinding an upper rail beside a ledge.
+- A ride opened by its address is on the Enhanced terrain, the default (ADR 32, 38): `?course=synth-01-sunrise&bot=1&t=20&freeze=1` is a frame of the rider grinding an upper rail beside a ledge. `?terrain=calm` rides the Calm terrain.
 - `?theme=<id>` draws the ride in another theme (`open-sea`, `sunset`, `blue-hour`, `night-drive`, `candy`, `dawn-mist`, `canopy`, `meadow`, `high-noon`, `hot-tub`, `daybreak`).
 - `?taper=1` tries tapered ribbon edges (ADR 34) at 0.4 of the half-width, `?taper=<share>` at another share (up to 0.9).
 - `?quality=off` holds the scene at full resolution; `?scale=0.7` holds that scale (0.5 to 1).

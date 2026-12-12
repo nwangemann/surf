@@ -163,17 +163,17 @@ describe('the Enhanced ride (ADR 32)', () => {
     }),
   );
 
-  it('leaves the Normal ride as it was: no ledges, no ribbon kept from a rail', () => {
+  it('leaves the Calm ride as it was: no ledges, no ribbon kept from a rail', () => {
     for (const one of songs) {
-      const normal = toDownhill(one);
-      expect(toDownhill(one, undefined, 'normal')).toEqual(normal);
-      expect((normal.lifts ?? []).some((lift) => lift.kind === 'ledge')).toBe(false);
-      expect((normal.uppers ?? []).some((upper) => upper.skip !== undefined)).toBe(false);
+      const calm = toDownhill(one);
+      expect(toDownhill(one, undefined, 'calm')).toEqual(calm);
+      expect((calm.lifts ?? []).some((lift) => lift.kind === 'ledge')).toBe(false);
+      expect((calm.uppers ?? []).some((upper) => upper.skip !== undefined)).toBe(false);
     }
   });
 
   it.each(SYNTH_SONGS.map((one, i) => [one.id, i] as const))(
-    '%s: the same launches and rails as Normal, taller, with a ledge under most rails',
+    '%s: the same launches and rails as Calm, taller, with a ledge under most rails',
     (_, i) => {
       const one = songs[i];
       if (!one) throw new Error('no song');
@@ -205,7 +205,7 @@ describe('the Enhanced ride (ADR 32)', () => {
   });
 
   it.each(SYNTH_SONGS.map((one, i) => [one.id, i] as const))(
-    '%s: Enhanced rails stand at 2, 4, 6 or 10 m, each fitting its rise and sink; Normal’s at 2',
+    '%s: Enhanced rails stand at 2, 4, 6 or 10 m, each fitting its rise and sink; Calm’s at 2',
     (_, i) => {
       const one = songs[i];
       if (!one) throw new Error('no song');
@@ -259,7 +259,7 @@ describe('the Enhanced ride (ADR 32)', () => {
     },
   );
 
-  it('is ridden to the end by the autopilot, as much aloft as Normal', () => {
+  it('is ridden to the end by the autopilot, as much aloft as Calm', () => {
     const enhanced = toDownhill(course, undefined, 'enhanced');
     const big = airOf(enhanced, ENHANCED_TUNING);
     expect(big.finite).toBe(true);

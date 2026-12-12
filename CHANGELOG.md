@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Enhanced is now the default terrain (ADR 38): every ride has the taller air, the rails at several heights and the ledges under them, unless Terrain is set to Calm, the plain ride that was the default before. A device that kept the old default moves to Enhanced.
+
 ## 0.1.1 (2026-12-12)
 
 - Every visit opens on the song list, the first one included. The first song a player picks shows the thumb what to do, as the first ride did, until each move has been made.

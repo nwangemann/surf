@@ -22,7 +22,7 @@ const EMPTY: RideView = {
   hint: null,
   taught: false,
   rotation: 'free',
-  terrain: 'normal',
+  terrain: 'enhanced',
   turns: 0,
   turnsLanded: false,
 };
@@ -81,9 +81,8 @@ export function GameScreen({ picked, onLeave, settings, teach, onTaught }: GameS
     : undefined;
   const latencyMs = settings?.latencyMs;
   const rotation = settings?.rotation ?? DEFAULT_SETTINGS.rotation;
-  // `?terrain=enhanced` rides Enhanced (ADR 32) for a ride opened by its address.
-  const terrain =
-    settings?.terrain ?? (query.get('terrain') === 'enhanced' ? 'enhanced' : 'normal');
+  // `?terrain=calm` rides Calm (ADR 38) for a ride opened by its address.
+  const terrain = settings?.terrain ?? (query.get('terrain') === 'calm' ? 'calm' : 'enhanced');
   const counter = settings?.rotationCounter ?? DEFAULT_SETTINGS.rotationCounter;
   // `?rider=<colour>` dresses the rider, and `?board=<board>` gives them a board, for a ride
   // opened by its address (ADR 13).

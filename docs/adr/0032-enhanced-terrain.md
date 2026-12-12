@@ -1,6 +1,6 @@
 # 32. Enhanced terrain: a setting for more to ride
 
-- Status: accepted, 2026-12-12. Amended by [ADR 33](0033-bigger-rails.md): taller ledges, and rails at 2, 4, 6 or 10 m.
+- Status: accepted, 2026-12-12. Amended by [ADR 33](0033-bigger-rails.md): taller ledges, and rails at 2, 4, 6 or 10 m. Amended by [ADR 38](0038-enhanced-is-the-default.md): Enhanced is the default, and Normal is now called Calm.
 - Date: 2026-12-12
 - Amends: [ADR 26](0026-baseline-terrain.md) (its ledges reach the player, in the Enhanced ride), [ADR 29](0029-downhill-extreme.md) and [ADR 30](0030-downhill-is-the-default.md) (the downhill ride comes in two kinds, chosen in the settings), [ADR 31](0031-upper-rails.md) (a ledge may lie under an upper rail)
 

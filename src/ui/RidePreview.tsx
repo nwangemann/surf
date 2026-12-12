@@ -43,6 +43,8 @@ export function RidePreview({
         made = createRideGame(element, course, {
           startAt: course.sections.find((section) => section.tier === top)?.t0 ?? 0,
           bot: true,
+          // Calm behind the list's words (ADR 38).
+          terrain: 'calm',
           trackUrl: '',
           lessMotion: still,
           ...(maxScale === undefined ? {} : { maxScale }),

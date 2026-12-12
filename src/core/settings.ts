@@ -30,8 +30,8 @@ export interface Settings {
    */
   readonly rotation: RideRotation;
   /**
-   * What there is to ride (ADR 32): `normal`, the downhill ride; `enhanced`, a ledge under each
-   * upper rail and bigger air.
+   * What there is to ride (ADR 32, 38): `enhanced`, the default, a ledge under each upper rail and
+   * bigger air; `calm`, the downhill ride alone. A stored `normal`, the old default, is Enhanced.
    */
   readonly terrain: Terrain;
   /** Whether the rotation counter shows the whole turns of each run of turning (ADR 30). */
@@ -51,7 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lastSong: null,
   taught: false,
   rotation: 'free',
-  terrain: 'normal',
+  terrain: 'enhanced',
   rotationCounter: true,
   riderColour: 'paper',
   riderBoard: 'quaver',
@@ -86,7 +86,7 @@ export function readSettings(value: unknown): Settings {
     lastSong: typeof lastSong === 'string' && /^[\w-]+$/.test(lastSong) ? lastSong : null,
     taught: taught === true,
     rotation: rotation === 'tricks' ? 'tricks' : 'free',
-    terrain: terrain === 'enhanced' ? 'enhanced' : 'normal',
+    terrain: terrain === 'calm' ? 'calm' : 'enhanced',
     rotationCounter: rotationCounter !== false,
     riderColour: isRiderColour(riderColour) ? riderColour : 'paper',
     riderBoard: isRiderBoard(riderBoard) ? riderBoard : 'quaver',

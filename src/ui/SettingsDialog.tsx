@@ -23,8 +23,8 @@ const SPINS: readonly (readonly [Settings['rotation'], string])[] = [
 
 // What there is to ride (ADR 32).
 const TERRAINS: readonly (readonly [Settings['terrain'], string])[] = [
-  ['normal', 'Normal'],
   ['enhanced', 'Enhanced'],
+  ['calm', 'Calm'],
 ];
 
 // What the rider wears (ADR 13).

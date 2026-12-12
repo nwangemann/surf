@@ -32,7 +32,7 @@ describe('settings', () => {
       lastSong: 'synth-02-rush',
       taught: true,
       rotation: 'free',
-      terrain: 'normal',
+      terrain: 'enhanced',
       rotationCounter: true,
       riderColour: 'paper',
       riderBoard: 'quaver',
@@ -40,8 +40,11 @@ describe('settings', () => {
     });
     expect(readSettings({ rotation: 'tricks' }).rotation).toBe('tricks');
     expect(readSettings({ rotation: 'spin' }).rotation).toBe('free');
+    expect(readSettings({ terrain: 'calm' }).terrain).toBe('calm');
     expect(readSettings({ terrain: 'enhanced' }).terrain).toBe('enhanced');
-    expect(readSettings({ terrain: 'steep' }).terrain).toBe('normal');
+    // The old default moves to the new one (ADR 38).
+    expect(readSettings({ terrain: 'normal' }).terrain).toBe('enhanced');
+    expect(readSettings({ terrain: 'steep' }).terrain).toBe('enhanced');
     expect(readSettings({ rotationCounter: false }).rotationCounter).toBe(false);
     expect(readSettings({ rotationCounter: 'no' }).rotationCounter).toBe(true);
     expect(readSettings({ riderColour: 'teal' }).riderColour).toBe('teal');

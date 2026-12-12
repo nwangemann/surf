@@ -353,20 +353,20 @@ test('the tuning panel changes a value and exports what changed', async ({ page 
   await expect(changed).toHaveValue('{}');
 });
 
-test('terrain "Enhanced": the setting is kept and an Enhanced ride plays', async ({ page }) => {
-  await page.goto('/?list=1');
+test('terrain: Enhanced by default, "Calm" kept and a Calm ride plays', async ({ page }) => {
+  await page.goto('/');
   await page.getByRole('button', { name: 'Settings' }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await expect(settings.getByRole('radio', { name: 'Normal' })).toBeChecked();
-  await settings.getByRole('radio', { name: 'Enhanced' }).check();
+  await expect(settings.getByRole('radio', { name: 'Enhanced' })).toBeChecked();
+  await settings.getByRole('radio', { name: 'Calm' }).check();
   await settings.getByRole('button', { name: 'Done' }).click();
   await page.reload();
   await page.getByRole('button', { name: 'Settings' }).click();
-  await expect(settings.getByRole('radio', { name: 'Enhanced' })).toBeChecked();
+  await expect(settings.getByRole('radio', { name: 'Calm' })).toBeChecked();
   await settings.getByRole('button', { name: 'Done' }).click();
   await page.getByRole('button', { name: /Sunrise/ }).click();
   await expect(game(page)).toHaveAttribute('data-phase', 'ready', { timeout: 20_000 });
-  await expect(game(page)).toHaveAttribute('data-terrain', 'enhanced');
+  await expect(game(page)).toHaveAttribute('data-terrain', 'calm');
   await page.getByRole('button', { name: 'Tap to start' }).click();
   await expect(game(page)).toHaveAttribute('data-phase', 'playing', { timeout: 20_000 });
   await expect.poll(() => progress(page), { timeout: 10_000 }).toBeGreaterThan(0.03);

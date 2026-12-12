@@ -139,7 +139,7 @@ export interface RideGameOptions {
    * tricks.
    */
   readonly rotation?: RideRotation;
-  /** What there is to ride (ADR 32). Normal unless given. */
+  /** What there is to ride (ADR 32, 38). Enhanced unless given. */
   readonly terrain?: Terrain;
   /** Tapered ribbon edges, a trial (ADR 34): the share of the half-width they taper over; off unless given. */
   readonly edgeTaper?: number;
@@ -229,9 +229,9 @@ export function createRideGame(
   built: RideCourse,
   options: RideGameOptions,
 ): RideGame {
-  // Every song is ridden downhill (ADR 29, 30), Normal or Enhanced (ADR 32): the built ride is
+  // Every song is ridden downhill (ADR 29, 30), Enhanced or Calm (ADR 32, 38): the built ride is
   // the base it is made from.
-  const terrain: Terrain = options.terrain ?? 'normal';
+  const terrain: Terrain = options.terrain ?? 'enhanced';
   const baseTuning: RideTuning =
     options.edgeTaper === undefined
       ? terrainTuning(terrain)

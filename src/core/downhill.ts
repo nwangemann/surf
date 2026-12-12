@@ -40,10 +40,10 @@ const DOWNHILL_OVERRIDES: Partial<RideTuning> = {
 export const DOWNHILL_TUNING: RideTuning = withRideTuning(DOWNHILL_OVERRIDES);
 
 /**
- * What there is to ride (ADR 32): `normal`, the downhill ride of ADR 29–31; `enhanced`, the same
- * with a ledge under each upper rail and bigger air.
+ * What there is to ride (ADR 32, 38): `enhanced`, the default, the downhill ride of ADR 29–31 with
+ * a ledge under each upper rail and bigger air; `calm`, the downhill ride alone.
  */
-export type Terrain = 'normal' | 'enhanced';
+export type Terrain = 'enhanced' | 'calm';
 
 /** The Enhanced ride's numbers (ADR 32): taller jumps and launches, taller ledges. */
 export const ENHANCED_TUNING: RideTuning = withRideTuning({
@@ -195,7 +195,7 @@ export interface DownhillLifts {
 export function downhillPlan(
   course: RideCourse,
   tuning: RideTuning = DOWNHILL_TUNING,
-  terrain: Terrain = 'normal',
+  terrain: Terrain = 'calm',
 ): DownhillLifts {
   const { times, barSec } = barsOf(course);
   const { dist, durationSec, intensity } = course;
@@ -295,13 +295,13 @@ export function downhillLifts(course: RideCourse, tuning: RideTuning = DOWNHILL_
 }
 
 /**
- * A built level ride as the downhill ride (ADR 29, 30), Normal or Enhanced (ADR 32). The tuning is
- * the terrain's unless another is given.
+ * A built level ride as the downhill ride (ADR 29, 30), Calm or Enhanced (ADR 32, 38). The tuning
+ * is the terrain's unless another is given. Calm unless given: the base ride Enhanced adds to.
  */
 export function toDownhill(
   course: RideCourse,
   tuning?: RideTuning,
-  terrain: Terrain = 'normal',
+  terrain: Terrain = 'calm',
 ): RideCourse {
   const { barSec } = barsOf(course);
   const { lifts, uppers } = downhillPlan(course, tuning ?? terrainTuning(terrain), terrain);
