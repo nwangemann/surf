@@ -12,7 +12,15 @@ import {
 } from './ride';
 import { RIDE } from './rideTuning';
 import { buildSurface } from './surface';
-import { countTurns, createTurnCount, TURN_COUNT, turnsLanded, turnsShown } from './turnCount';
+import {
+  countTurns,
+  createTurnCount,
+  linkBonusOf,
+  linksShown,
+  TURN_COUNT,
+  turnsLanded,
+  turnsShown,
+} from './turnCount';
 import type { RideCourse } from './types';
 
 const course = fixture as unknown as RideCourse;
@@ -41,6 +49,28 @@ function frames(
     seen.push(turnsShown(c, t));
   }
   return seen;
+}
+
+/** Spins `turns` in the air from `from`, two turns a second, then catches a rail for `grind` s. */
+function spinThenGrind(
+  c: ReturnType<typeof createTurnCount>,
+  s: RideState,
+  from: number,
+  turns: number,
+  grind: number,
+): number {
+  const start = s.spin;
+  const spun = from + turns / 2;
+  frames(c, s, from, spun, (r, t) => {
+    r.mode = RIDE_MODE.air;
+    r.slide = 0;
+    r.spin = start + (t - from) * 2;
+  });
+  frames(c, s, spun + 1 / 60, spun + grind, (r) => {
+    r.mode = RIDE_MODE.surf;
+    r.slide = 1;
+  });
+  return spun + grind + 1 / 60;
 }
 
 describe('turn count', () => {
@@ -180,5 +210,53 @@ describe('turn count', () => {
     }
     // A run held several whole turns, though the flicks turned the figure back and forth.
     expect(most).toBeGreaterThan(3);
+  });
+
+  describe('through grinds (ADR 39)', () => {
+    it('keeps one run through a grind, and links spin, grind, spin', () => {
+      const c = createTurnCount();
+      const s = inAir();
+      let t = spinThenGrind(c, s, 10, 2, 1.5);
+      expect(c.running).toBe(true);
+      expect(turnsShown(c, t)).toBe(2);
+      t = spinThenGrind(c, s, t, 2, 0);
+      expect(c.turns).toBe(4);
+      expect(c.links).toBe(1);
+      expect(turnsShown(c, t)).toBe(4 + linkBonusOf(1));
+      expect(linksShown(c, t)).toBe(1);
+    });
+
+    it('grows the bonus with the chain', () => {
+      expect([1, 2, 3].map(linkBonusOf)).toEqual([1, 3, 6]);
+      const c = createTurnCount();
+      const s = inAir();
+      let t = 10;
+      for (let k = 0; k < 3; k++) t = spinThenGrind(c, s, t, 1, 0.8);
+      t = spinThenGrind(c, s, t, 1, 0);
+      expect(c.links).toBe(3);
+      expect(turnsShown(c, t)).toBe(4 + 6);
+    });
+
+    it('gives no link for a grind with no spin after it, and ends the run on the surface', () => {
+      const c = createTurnCount();
+      const s = inAir();
+      const t = spinThenGrind(c, s, 10, 2, 1);
+      frames(c, s, t, t + 1, (r) => {
+        r.slide = 0;
+      });
+      expect(c.links).toBe(0);
+      expect(turnsLanded(c)).toBe(true);
+    });
+
+    it('counts no link for a grind before the first spin', () => {
+      const c = createTurnCount();
+      const s = inAir();
+      frames(c, s, 10, 11, (r) => {
+        r.mode = RIDE_MODE.surf;
+        r.slide = 1;
+      });
+      spinThenGrind(c, s, 11 + 1 / 60, 2, 0);
+      expect(c.links).toBe(0);
+    });
   });
 });
