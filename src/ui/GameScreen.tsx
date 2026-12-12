@@ -3,6 +3,7 @@ import { fetchSound } from '../audio/engine.ts';
 import { loadShare } from '../core/loading.ts';
 import { isRiderBoard, isRiderColour } from '../core/riderLook.ts';
 import { DEFAULT_SETTINGS, lessMotion, type Settings } from '../core/settings.ts';
+import { linkBonusOf } from '../core/turnCount.ts';
 import type { Intensity } from '../core/types.ts';
 import type { RideGame, RideView } from '../game/rideGame.ts';
 import { attachRideInput } from '../input/rideTouch.ts';
@@ -25,6 +26,7 @@ const EMPTY: RideView = {
   terrain: 'enhanced',
   turns: 0,
   turnsLanded: false,
+  links: 0,
 };
 
 /** What each of the first ride's marks shows, for those who cannot see it. */
@@ -257,10 +259,22 @@ export function GameScreen({ picked, onLeave, settings, teach, onTaught }: GameS
       {counter && view.turns > 0 && (
         // The downhill ride's rotation counter (ADR 29, 30): each new whole turn pops in afresh.
         // The setting hides it; the ride goes on counting, so turning it on needs no new game.
-        <div className="turns" data-landed={view.turnsLanded} aria-hidden="true">
+        // A chain of spins linked through grinds (ADR 39) warms it, in three steps, and shows the
+        // bonus beside it, popping afresh with each new link.
+        <div
+          className="turns"
+          data-landed={view.turnsLanded}
+          data-chain={view.links > 0 ? Math.min(view.links, 3) : undefined}
+          aria-hidden="true"
+        >
           <span key={view.turns} className="turns-count">
             {view.turns}
           </span>
+          {view.links > 0 && (
+            <span key={`link-${view.links}`} className="turns-bonus">
+              +{linkBonusOf(view.links)}
+            </span>
+          )}
         </div>
       )}
       {view.hint && (

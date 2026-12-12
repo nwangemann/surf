@@ -21,3 +21,9 @@ The rotation counter (ADR 29, 30) counts the whole turns of one run of turning a
 - The counter is now a little more of a score: it rewards one way of riding above others. It stays one number that fades, can be turned off (ADR 30, amendment), and changes nothing in the ride itself.
 - A grind that lasts long holds the count on screen through it, which shows the player that the trick is still going.
 - `linkFrom`, `linkBonus` and the chain's three steps are in `TURN_COUNT` (`src/core/turnCount.ts`) and the counter's styles.
+
+## As built
+
+- `RideView.links` carries the shown run's links (`linksShown`); the view is published at once when it changes, as it is for a new whole turn.
+- `.turns` carries `data-chain` (1, 2 or 3 for three or more) and a `.turns-bonus` tag with the bonus (`linkBonusOf`), keyed by the links so each new one pops in afresh. The tag sits on the side of the count towards the middle of the screen, and moves with the counter when left-handed.
+- Step 1: the count turns amber and the tag shows. Step 2: the count grows to 4.4 rem and turns gold with a soft glow; the whole counter pulses on its own 0.9 s pace, not the song's. Step 3: the count grows to 5 rem, its colour and the tag's run through gold, pink, cyan and green every 1.4 s, and two rings burst out from behind it, half a cycle apart. Under less motion, step 3 is a still pink, without rings, and nothing pulses or pops.

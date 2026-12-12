@@ -269,6 +269,15 @@ test('the autopilot rides with no one touching, and gives the same frame each ti
   await expect(game(page)).toHaveAttribute('data-phase', 'playing');
 });
 
+test('spins linked through a grind warm the counter and show their bonus', async ({ page }) => {
+  // The autopilot on the fixture spins into rails and off them from t=12 (ADR 39).
+  await play(page, 'bot=1&t=12');
+  const chained = page.locator('.turns[data-chain]');
+  await expect(chained).toBeVisible({ timeout: 40_000 });
+  await expect(chained).toHaveAttribute('data-chain', /^[123]$/);
+  await expect(chained.locator('.turns-bonus')).toHaveText(/^\+\d+$/);
+});
+
 test('the world answers: ripples from the drums, unless less motion is asked for', async ({
   page,
 }) => {

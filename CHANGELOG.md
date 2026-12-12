@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Enhanced is now the default terrain (ADR 38): every ride has the taller air, the rails at several heights and the ledges under them, unless Terrain is set to Calm, the plain ride that was the default before. A device that kept the old default moves to Enhanced.
+- Combos run through grinds (ADR 39): a grind no longer ends the rotation counter's run, so spinning into a rail, grinding it and spinning off it counts as one trick. Each grind between two spins of a turn or more is a link and adds a bonus, +1 for the first, +3 for two, +6 for three, shown beside the count. One link warms the counter's colour; two make it bigger and gold, with a slow pulse; three or more run a glow through the colours with rings bursting out. Under less motion the colours change and nothing moves.
 
 ## 0.1.1 (2026-12-12)
 

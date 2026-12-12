@@ -494,6 +494,199 @@ body {
   }
 }
 
+/*
+ * A chain (ADR 39): spins linked through grinds warm the counter in three steps. One link warms its
+ * colour and shows the bonus beside it, on the side towards the middle of the screen; two make it
+ * bigger and gold, with a slow pulse (its own pace, not the song's); three or more run a glow
+ * through the colours and send rings out from it. Each new link pops the bonus afresh. Less motion
+ * keeps the colours and the size and drops every movement.
+ */
+.turns[data-chain] {
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.turns-bonus {
+  order: -1;
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  color: #2a1440;
+  background: #ffb35c;
+  box-shadow: 0.1rem 0.13rem 0 #2a1440;
+  transform: rotate(-8deg);
+  animation: bonus-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.game[data-hand='left'] .turns-bonus {
+  order: 1;
+}
+
+.turns[data-chain='1'] .turns-count {
+  color: #ffc178;
+}
+
+.turns[data-chain='2'] {
+  animation: chain-pulse 0.9s ease-in-out infinite;
+}
+
+.turns[data-chain='2'] .turns-count,
+.turns[data-chain='3'] .turns-count {
+  font-size: 4.4rem;
+  color: #ffd23f;
+  text-shadow:
+    0.17rem 0.2rem 0 #2a1440,
+    0 0 0.8rem currentColor;
+}
+
+.turns[data-chain='2'] .turns-bonus {
+  background: #ffd23f;
+  font-size: 1.6rem;
+}
+
+.turns[data-chain='3'] {
+  isolation: isolate;
+}
+
+.turns[data-chain='3'] .turns-count {
+  font-size: 5rem;
+  animation:
+    turns-pop 0.32s cubic-bezier(0.2, 1.6, 0.4, 1),
+    chain-colours 1.4s linear infinite;
+}
+
+.turns[data-chain='3'] .turns-bonus {
+  font-size: 1.8rem;
+  animation:
+    bonus-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1),
+    chain-tag 1.4s linear infinite;
+}
+
+/* Rings that burst out from behind the count, two staggered. */
+.turns[data-chain='3']::before,
+.turns[data-chain='3']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 2.8rem;
+  width: 4rem;
+  height: 4rem;
+  margin: -2rem -2rem 0 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 0.25rem solid #ffd23f;
+  box-shadow:
+    0 0 0 0.08rem rgb(42 20 64 / 0.45),
+    inset 0 0 0 0.08rem rgb(42 20 64 / 0.45);
+  opacity: 0;
+  animation: chain-ring 1.1s ease-out infinite;
+}
+
+.turns[data-chain='3']::after {
+  animation-delay: 0.55s;
+  border-color: #ff6fd8;
+}
+
+.game[data-hand='left'] .turns[data-chain='3']::before,
+.game[data-hand='left'] .turns[data-chain='3']::after {
+  right: auto;
+  left: 2.8rem;
+  margin: -2rem 0 0 -2rem;
+}
+
+/* Listed after the chain so a landed run fades whatever its chain. */
+.turns[data-chain][data-landed='true'] {
+  animation: turns-out 0.7s ease-in forwards;
+}
+
+@keyframes bonus-pop {
+  0% {
+    transform: rotate(-8deg) translateY(0.8rem) scale(0.3);
+  }
+  50% {
+    transform: rotate(-8deg) translateY(-0.2rem) scale(1.35);
+  }
+  100% {
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes chain-pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes chain-colours {
+  0%,
+  100% {
+    color: #ffd23f;
+  }
+  25% {
+    color: #ff7ad9;
+  }
+  50% {
+    color: #7af0ff;
+  }
+  75% {
+    color: #a8ff7a;
+  }
+}
+
+@keyframes chain-tag {
+  0%,
+  100% {
+    background: #ffd23f;
+  }
+  25% {
+    background: #ff7ad9;
+  }
+  50% {
+    background: #7af0ff;
+  }
+  75% {
+    background: #a8ff7a;
+  }
+}
+
+@keyframes chain-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.game[data-motion='less'] .turns[data-chain],
+.game[data-motion='less'] .turns-bonus,
+.game[data-motion='less'] .turns[data-chain='3'] .turns-count {
+  animation: none;
+}
+
+.game[data-motion='less'] .turns[data-chain][data-landed='true'] {
+  animation: turns-fade 0.7s ease-in forwards;
+}
+
+.game[data-motion='less'] .turns[data-chain='3'] .turns-count {
+  color: #ff9be6;
+}
+
+.game[data-motion='less'] .turns[data-chain='3'] .turns-bonus {
+  background: #ff9be6;
+}
+
+.game[data-motion='less'] .turns[data-chain='3']::before,
+.game[data-motion='less'] .turns[data-chain='3']::after {
+  content: none;
+}
+
 /* The debug tuning panel. */
 .tuning {
   position: absolute;

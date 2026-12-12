@@ -16,6 +16,7 @@ import { terrainTuning, toDownhill, type Terrain } from '../core/downhill.ts';
 import {
   countTurns,
   createTurnCount,
+  linksShown,
   ROTATION_COUNTER,
   turnsLanded,
   turnsShown,
@@ -111,6 +112,8 @@ export interface RideView {
    */
   readonly turns: number;
   readonly turnsLanded: boolean;
+  /** The links in the shown run's chain (ADR 39): grinds between spin segments, 0 for none. */
+  readonly links: number;
 }
 
 export interface RideGameOptions {
@@ -324,6 +327,7 @@ export function createRideGame(
       terrain,
       turns: turnCount ? turnsShown(turnCount, songTime) : 0,
       turnsLanded: turnCount !== null && turnsLanded(turnCount),
+      links: turnCount ? linksShown(turnCount, songTime) : 0,
     };
   }
   const publish = () => {
@@ -338,7 +342,8 @@ export function createRideGame(
       next.taught === current.taught &&
       next.problem === current.problem &&
       next.turns === current.turns &&
-      next.turnsLanded === current.turnsLanded
+      next.turnsLanded === current.turnsLanded &&
+      next.links === current.links
     ) {
       return;
     }
@@ -601,7 +606,8 @@ export function createRideGame(
       // A new whole turn ticks the counter at once, not at the next tenth of a second.
       (turnCount !== null &&
         (turnsShown(turnCount, songTime) !== current.turns ||
-          turnsLanded(turnCount) !== current.turnsLanded))
+          turnsLanded(turnCount) !== current.turnsLanded ||
+          linksShown(turnCount, songTime) !== current.links))
     ) {
       lastView = now;
       publish();
